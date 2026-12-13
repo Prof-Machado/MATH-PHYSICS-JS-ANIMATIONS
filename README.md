@@ -1,4 +1,16 @@
-# math-physics-js-animations
+# **MATH PHYSICS JS ANIMATIONS**
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com?size=30&duration=3000&color=0A66C2&center=true&vCenter=true&width=900&lines=Math+%2B+Physics+JS+Animations;HTML+%7C+CSS+%7C+JavaScript;One+page+per+post"/>
+</p>
+<p align="center">
+<img src="https://img.shields.io/badge/HTML-Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
+<img src="https://img.shields.io/badge/CSS-Animation-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
+<img src="https://img.shields.io/badge/JavaScript-Minimal-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+<img src="https://img.shields.io/badge/Live-GitHub%20Pages-222222?style=for-the-badge&logo=github" />
+<img src="https://img.shields.io/badge/Posts-Saturday-0A66C2?style=for-the-badge&logo=linkedin" />
+</p>
+
 
 Physics and math animations in plain HTML, CSS and minimal JavaScript. One self-contained page per LinkedIn post.
 
@@ -36,3 +48,18 @@ Create `posts/YYYY-MM-DD-topic-tool/` with the code, images and a `README.md` wh
 ## License
 
 MIT. See [LICENSE](LICENSE).
+<!-- REPOS -->
+---
+
+## Repositories
+
+| Topic | Repository | What it is |
+|---|---|---|
+| Site | [linkstree](https://github.com/Prof-Machado/linkstree) | LinkTree + Portfolio · OEFCI, ISS, KUBRIK |
+| LinkedIn posts | [math-physics-code-plots](https://github.com/Prof-Machado/math-physics-code-plots) | Short code + plot · Tue/Thu |
+| LinkedIn posts | **math-physics-js-animations** (this one) | HTML/CSS/JS animations · Sat |
+| LinkedIn posts | [physics-chemeng-simulations-tables](https://github.com/Prof-Machado/physics-chemeng-simulations-tables) | Simulations + table · Sun |
+| Computational physics and math | [OCTAVE_CODES-PHYSICS](https://github.com/Prof-Machado/OCTAVE_CODES-PHYSICS) | Numerical methods in Octave · UFPA |
+| Computational physics and math | [MATHEMATICA_CODES_FUNCTIONS](https://github.com/Prof-Machado/MATHEMATICA_CODES_FUNCTIONS) | Functions in Wolfram Mathematica |
+| HackaTruck MakerSpace | [Desafios-HackaTruck-MakerSpace](https://github.com/Prof-Machado/Desafios-HackaTruck-MakerSpace) | Swift lessons and challenges |
+| HackaTruck MakerSpace | [Hacka.Nutri](https://github.com/Prof-Machado/Hacka.Nutri) | Health app · Swift, AI, IoT |
