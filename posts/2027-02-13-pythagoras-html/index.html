@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pythagorean theorem</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  svg { position: absolute; font-size: 18px; fill: #5d6d7e; text-anchor: middle; }
+  polygon { fill: #8fb8e3; stroke: #ffffff; stroke-width: 0.04; }
+  .hole { fill: #fdf3d8; stroke: #b8c2cc; stroke-width: 0.03; }
+  .path { stroke: #34495e; stroke-width: 0.03; stroke-dasharray: 0.06 0.1; }
+  .area { font-size: 22px; fill: #1d2330; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="600" height="600">
+    <text x="300" y="45" class="area">Pythagorean theorem: a = 3, b = 4, c = 5</text>
+    <text x="300" y="75">Uncovered area = 7² − 4 × (3 × 4 / 2) = 25 in both layouts</text>
+    <g transform="translate(107 110) scale(55)"><rect class="hole" width="7" height="7"></rect>
+      <g id="pieces"></g><g id="paths"></g></g>
+    <text id="c" x="335" y="375" class="area">c² = 25</text>
+    <text id="a" x="220" y="160" class="area">a² = 9</text>
+    <text id="b" x="395" y="350" class="area">b² = 16</text>
+    <text x="382" y="102">b</text><text x="508" y="165">a</text><text x="400" y="170">c</text>
+    <text x="300" y="560">Same square, same 4 triangles moved along the dotted paths</text>
+    <text x="300" y="585">so the leftover area c² becomes a² + b²</text>
+  </svg>
+</div>
+<script>
+const triangles = [
+  { points: "0,0 3,0 0,4", move: [0, 3] }, { points: "3,0 7,0 7,3", move: [0, 0] },
+  { points: "7,3 7,7 4,7", move: [-4, 0] }, { points: "4,7 0,7 0,4", move: [3, -4] }];
+const svg = (tag, parent, attrs) => {
+  const node = parent.appendChild(document.createElementNS("http://www.w3.org/2000/svg", tag));
+  Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+  return node;
+};
+const paths = document.getElementById("paths");
+triangles.forEach(tri => {
+  tri.el = svg("polygon", document.getElementById("pieces"), { points: tri.points });
+  const [x, y] = tri.points.split(" ").map(p => p.split(",").map(Number))
+    .reduce(([sx, sy], [px, py]) => [sx + px / 3, sy + py / 3], [0, 0]);
+  if (tri.move[0] || tri.move[1]) {
+    const [x2, y2] = [x + tri.move[0], y + tri.move[1]];
+    svg("line", paths, { class: "path", x1: x, y1: y, x2, y2 });
+    tri.dot = svg("circle", paths, { cx: x, cy: y, r: 0.08, fill: "#34495e" });
+  }
+});
+window.LOOP_SECONDS = 6;
+
+function slideAt(time) {
+  const ramp = s => Math.min(1, Math.max(0, s));
+  const s = ramp((time - 1) / 1.5) - ramp((time - 4) / 1.5);
+  return s * s * (3 - 2 * s);
+}
+
+window.renderAt = time => {
+  const p = slideAt(time);
+  triangles.forEach(({ el, move, dot }) => {
+    const shift = `translate(${p * move[0]} ${p * move[1]})`;
+    el.setAttribute("transform", shift);
+    if (dot) dot.setAttribute("transform", shift);
+  });
+  document.getElementById("c").style.opacity = 1 - p;
+  document.getElementById("a").style.opacity = document.getElementById("b").style.opacity = p;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

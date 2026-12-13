@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gear train</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 16px; fill: #5d6d7e; }
+  .omega { fill: none; stroke: #1d2330; stroke-width: 1.5; marker-end: url(#headW); }
+  .w { fill: #1d2330; font-size: 18px; text-anchor: middle; }
+  g circle { fill: #1d2330; }
+  .trail { fill: none; stroke: #8a96a3; stroke-width: 2; }
+  #v { stroke: #0a66c2; stroke-width: 2; marker-end: url(#headV); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Gear train: N1 = 12 teeth, N2 = 24 teeth</div>
+  <svg width="600" height="600">
+    <marker id="headW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1d2330" /></marker>
+    <marker id="headV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0a66c2" /></marker>
+    <path class="omega" d="M73 290 A100 100 0 0 1 210 253" />
+    <text class="w" x="150" y="226">ω1 = 15 rpm</text>
+    <path class="omega" d="M508 229 A172 172 0 0 0 265 208" />
+    <text class="w" x="386" y="155">ω2 = 7.5 rpm</text>
+    <g id="gear1"><path id="shape1" fill="#8fa1b5" /><circle cx="70" r="4" /></g>
+    <g id="gear2"><path id="shape2" fill="#d2b48c" /><circle cx="142" r="4" /></g>
+    <polyline id="trail1" class="trail" /><polyline id="trail2" class="trail" />
+    <circle cx="232" cy="340" r="5" fill="#0a66c2" /><path id="v" d="M232 340 v56" />
+    <text x="240" y="390" fill="#0a66c2" font-size="18">v</text>
+    <text id="readout" x="40" y="555"></text>
+    <text x="40" y="582">blue dot: contact point, same speed v on both gears</text>
+  </svg>
+</div>
+<script>
+const n1 = 12, n2 = 24, m = 12, rpm1 = 15, deg = Math.PI / 180;
+const c1 = [160, 340], c2 = [160 + m * (n1 + n2) / 2, 340];
+window.LOOP_SECONDS = 2 * 60 / rpm1;
+function drivenAngle(theta1, teeth1, teeth2) {
+  return -theta1 * teeth1 / teeth2;
+}
+function gearPath(n) {
+  const r = m * n / 2, p = 2 * Math.PI / n, root = r - 1.25 * m, tip = r + m, pts = [];
+  for (let i = 0; i < n; i++)
+    for (const [R, f] of [[root, -0.25], [tip, -0.1], [tip, 0.1], [root, 0.25]])
+      pts.push(`${R * Math.cos((i + f) * p)},${R * Math.sin((i + f) * p)}`);
+  return "M" + pts.join(" L") + " Z";
+}
+const el = id => document.getElementById(id);
+el("shape1").setAttribute("d", gearPath(n1)); el("shape2").setAttribute("d", gearPath(n2));
+el("readout").textContent = `ω1 = ${rpm1} rpm,  ω2 = ${drivenAngle(rpm1, n1, n2)} rpm,  `
+  + `ω2/ω1 = -N1/N2 = ${drivenAngle(1, n1, n2)}`;
+const arcPoints = ([x, y], R, from, to) => Array.from({ length: 13 }, (_, j) =>
+  [x + R * Math.cos((from + (to - from) * j / 12) * deg),
+   y + R * Math.sin((from + (to - from) * j / 12) * deg)]).join(" ");
+const turn = (id, c, a) => el(id).setAttribute("transform", `translate(${c}) rotate(${a})`);
+window.renderAt = time => {
+  const theta1 = 720 * time / window.LOOP_SECONDS;
+  const theta2 = drivenAngle(theta1, n1, n2) + 180 + 180 / n2;
+  turn("gear1", c1, theta1);
+  turn("gear2", c2, theta2);
+  el("trail1").setAttribute("points", arcPoints(c1, 70, theta1 - 60, theta1 - 6));
+  el("trail2").setAttribute("points", arcPoints(c2, 142, theta2 + 30, theta2 + 3));
+};
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

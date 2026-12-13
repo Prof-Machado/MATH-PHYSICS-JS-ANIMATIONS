@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Polar rose</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 17px; fill: #1d2330; }
+  polyline { fill: none; stroke: #8a96a3; stroke-width: 2; }
+  .radius { stroke: #1d2330; stroke-width: 1.5; marker-end: url(#head); }
+  .angle { fill: none; stroke: #1d2330; stroke-width: 1; }
+  .read { font-size: 14px; fill: #5d6d7e; text-anchor: end; }
+  .ring { fill: none; stroke: #1d2330; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Polar rose curves r = cos(kθ)</div>
+  <svg width="600" height="600">
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker>
+    <text x="40" y="588" font-size="14" fill="#5d6d7e">r &lt; 0 puts the point on the
+      opposite side of the θ direction</text>
+  </svg>
+</div>
+<script>
+const ks = [2, 3, 4, 5], R = 100, svg = document.querySelector("svg");
+const center = i => [160 + 280 * (i % 2), 205 + 255 * Math.floor(i / 2)];
+window.LOOP_SECONDS = 6;
+
+function roseCurve(k, thetaMax, steps) {
+  return Array.from({ length: steps + 1 }, (_, j) => {
+    const theta = thetaMax * j / steps, r = Math.cos(k * theta);
+    return [r * Math.cos(theta), r * Math.sin(theta)];
+  });
+}
+
+ks.forEach((k, i) => { const [x, y] = center(i); svg.insertAdjacentHTML("beforeend",
+  `<text x="${x - 130}" y="${y - 112}">k = ${k}, ${k % 2 ? k : 2 * k} petals</text>` +
+  `<text id="read${k}" class="read" x="${x + 130}" y="${y - 112}"></text>` +
+  `<polyline id="rose${k}" /><path id="angle${k}" class="angle" />` +
+  `<line id="radius${k}" class="radius" x1="${x}" y1="${y}" />` +
+  `<circle id="pen${k}" r="4" /><circle id="ring${k}" class="ring" r="8" />`); });
+
+const set = (id, attrs) => Object.entries(attrs).forEach(([k, a]) =>
+  document.getElementById(id).setAttribute(k, a));
+window.renderAt = time => {
+  const progress = Math.min(1, time / (0.8 * window.LOOP_SECONDS));
+  ks.forEach((k, i) => {
+    const [cx, cy] = center(i), thetaMax = (k % 2 ? 1 : 2) * Math.PI * progress;
+    const pts = roseCurve(k, thetaMax, 400).map(([x, y]) => [cx + R * x, cy - R * y]);
+    const [px, py] = pts[pts.length - 1], big = thetaMax > Math.PI ? 1 : 0;
+    const ax = cx + 18 * Math.cos(thetaMax), ay = cy - 18 * Math.sin(thetaMax);
+    set(`rose${k}`, { points: pts.join(" ") });
+    set(`angle${k}`, { d: `M${cx + 18} ${cy} A18 18 0 ${big} 0 ${ax} ${ay}` });
+    const d = Math.hypot(px - cx, py - cy), f = Math.max(0, 1 - 9 / d);
+    set(`radius${k}`, { x2: cx + f * (px - cx), y2: cy + f * (py - cy), opacity: +(d > 20) });
+    set(`pen${k}`, { cx: px, cy: py }); set(`ring${k}`, { cx: px, cy: py });
+    document.getElementById(`read${k}`).textContent = `θ = ${Math.round(thetaMax * 180
+      / Math.PI)}°, r = ${(Math.round(100 * Math.cos(k * thetaMax)) / 100 + 0).toFixed(2)}`;
+  });
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sonar echo</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  svg { position: absolute; font-size: 16px; fill: #1d2330; }
+  .wave { fill: none; stroke: #9fbcd6; stroke-width: 1.5; clip-path: url(#water); }
+  .ray { stroke: #8e9aa6; stroke-width: 1.5; stroke-dasharray: 5 4; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="600" height="600">
+    <clipPath id="water"><rect y="130" width="600" height="405"></rect></clipPath>
+    <rect y="130" width="600" height="405" fill="#e3f0fa"></rect>
+    <rect y="535" width="600" height="65" fill="#a0785a"></rect>
+    <path d="M255 112H345L330 135H270ZM285 112V95H310V112" fill="#34495e"></path>
+    <g id="waves"><circle class="wave" id="down" cx="300" cy="135"></circle>
+      <circle class="wave" id="echo" cx="300" cy="935"></circle>
+      <path id="vArrow" fill="none" stroke="#0a66c2" stroke-width="2"></path>
+      <text id="vText" fill="#0a66c2"></text></g>
+    <g id="rays"><line class="ray" id="rayDown" x1="292" y1="135" x2="292"></line>
+      <line class="ray" id="rayUp" x1="308" y1="535" x2="308"></line></g>
+    <text x="40" y="50" font-size="22">Sonar echo: depth from time of flight</text>
+    <text x="40" y="85" id="clock"></text><text x="400" y="85" id="path"></text>
+    <text x="40" y="570" id="result" fill="#ffffff" font-size="20"></text>
+    <text x="40" y="595" fill="#f7f9fc">The pulse goes down and back</text>
+  </svg>
+</div>
+<script>
+const v = 1500, depth = 750, scale = 400 / depth, slow = 4, surface = 135, bottom = 535;
+const depthFromEcho = time => v * time / 2;
+const clamp = x => Math.min(1, Math.max(0, x));
+const el = id => document.getElementById(id);
+const set = (id, k, val) => el(id).setAttribute(k, val);
+window.LOOP_SECONDS = 6;
+
+window.renderAt = time => {
+  const s = Math.min(time / slow, 2 * depth / v), r = v * s * scale, back = s > depth / v;
+  const fade = clamp((window.LOOP_SECONDS - time) / 0.8);
+  const echoed = clamp((time - 2 * depth / v * slow) / 0.3);
+  const front = back ? bottom - (r - (bottom - surface)) : surface + r, x = back ? 308 : 292;
+  set("down", "r", r); set("echo", "r", back ? r : 0);
+  set("rayDown", "y2", back ? bottom : front); set("rayUp", "y2", back ? front : bottom);
+  el("rayUp").style.opacity = back ? 1 : 0;
+  const dir = back ? -1 : 1, tail = Math.max(surface, Math.min(bottom, front - 45 * dir));
+  set("vArrow", "d", `M${x} ${tail}V${front}l-4 ${-7 * dir}m4 ${7 * dir}l4 ${-7 * dir}`);
+  set("vText", "x", x + 10); set("vText", "y", (tail + front) / 2 + 5);
+  el("vText").textContent = `v = ${v} m/s`;
+  el("waves").style.opacity = Math.min(clamp(time / 0.3), 1 - echoed);
+  el("clock").textContent = `t = ${s.toFixed(2)} s`;
+  el("path").textContent = `path v·t = ${(v * s).toFixed(0)} m`;
+  el("clock").style.opacity = el("path").style.opacity = el("rays").style.opacity =
+    Math.min(clamp(time / 0.3), fade);
+  el("result").textContent =
+    `Echo at t = ${s.toFixed(2)} s → d = v·t/2 = ${depthFromEcho(s)} m`;
+  el("result").style.opacity = Math.min(echoed, fade);
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

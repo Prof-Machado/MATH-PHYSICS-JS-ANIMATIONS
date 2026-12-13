@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Torricelli's law</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  svg { position: absolute; font-size: 16px; fill: #1d2330; }
+  path { fill: none; stroke-width: 2; } .water { fill: #aed6f1; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="600" height="600">
+    <text x="40" y="45" font-size="22">Torricelli's law: draining tank</text>
+    <text x="40" y="72" id="empty" fill="#5d6d7e"></text>
+    <rect class="water" id="tap" x="90" y="150" width="8"></rect>
+    <rect class="water" id="water" x="60" width="140"></rect>
+    <path d="M60 190V450H200V190" stroke="#34495e" stroke-width="3"></path>
+    <path id="jet" stroke="#8e9aa6" stroke-dasharray="6 5"></path>
+    <path id="vArrow" stroke="#0a66c2"></path><text id="vText" fill="#0a66c2">v</text>
+    <path id="gArrow" stroke="#c0392b"></path><text id="gText" fill="#c0392b">g</text>
+    <path id="hArrow" stroke="#0a66c2"></path>
+    <g id="drops" fill="#2e86c1"></g>
+    <rect y="560" width="600" height="40" fill="#a0785a"></rect>
+    <text x="420" y="130" id="level"></text><text x="420" y="155" id="speed"></text>
+    <text x="40" y="590" fill="#f7f9fc">Exit speed = speed of a drop falling from h</text>
+  </svg>
+</div>
+<script>
+const g = 9.81, h0 = 1, areaRatio = 100, scale = 220, holeY = 444, fast = 9;
+const drainTime = areaRatio * Math.sqrt(2 * h0 / g), fallTime = Math.sqrt(2 * 114 / scale / g);
+const el = id => document.getElementById(id), set = (id, k, v) => el(id).setAttribute(k, v);
+const arrow = (x, y, dx, dy) => {
+  const L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, ex = x + dx, ey = y + dy;
+  return `M${x} ${y}L${ex} ${ey}M${ex - 7 * ux + 4 * uy} ${ey - 7 * uy - 4 * ux}` +
+    `L${ex} ${ey}L${ex - 7 * ux - 4 * uy} ${ey - 7 * uy + 4 * ux}`;
+};
+window.LOOP_SECONDS = drainTime / fast + 1;
+el("empty").textContent =
+  `A/a = ${areaRatio}, empties in ${drainTime.toFixed(1)} s (shown ${fast}× faster)`;
+
+function levelAt(time) {
+  const t = time * fast;
+  if (t < drainTime) return (Math.sqrt(h0) - Math.sqrt(g / 2) * t / areaRatio) ** 2;
+  const u = (time - drainTime / fast) / (window.LOOP_SECONDS - drainTime / fast);
+  return h0 * u * u * (3 - 2 * u);
+}
+
+window.renderAt = time => {
+  const h = levelAt(time), v = Math.sqrt(2 * g * h), top = 450 - h * scale;
+  const dx = v * fallTime * scale, u = time - drainTime / fast;
+  set("water", "y", top); set("water", "height", h * scale);
+  set("tap", "height", u > 0 && h < h0 ? top - 150 : 0);
+  set("jet", "d", `M200 ${holeY}Q${200 + dx / 2} ${holeY} ${200 + dx} ${holeY + 114}`);
+  el("drops").innerHTML = [0, 1, 2, 3].map(k => (k / 4 + 12 * time / window.LOOP_SECONDS) % 1)
+    .map(f => `<circle r="3" cx="${200 + f * dx}" cy="${holeY + f * f * 114}"/>`).join("");
+  set("vArrow", "d", arrow(200, holeY - 12, 14 * v, 0));
+  set("vText", "x", 200 + 14 * v + 6); set("vText", "y", holeY - 7);
+  const mx = 200 + dx * 0.6, my = holeY + 114 * 0.36;
+  set("gArrow", "d", arrow(mx, my, 0, 35));
+  set("gText", "x", mx + 7); set("gText", "y", my + 30);
+  set("hArrow", "d", arrow(180, top + 4, 0, 30 * Math.sqrt(h / h0)));
+  el("hArrow").style.opacity = u > 0 ? u ** 4 : 1;
+  el("level").textContent = `h = ${h.toFixed(2)} m`;
+  el("speed").textContent = `v = √(2gh) = ${v.toFixed(2)} m/s`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

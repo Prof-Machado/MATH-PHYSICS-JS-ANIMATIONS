@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bouncing ball</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 15px; fill: #5d6d7e; }
+  #trail { fill: none; stroke: #c3c9d1; stroke-width: 1.5; }
+  #v { stroke: #0a66c2; stroke-width: 2; marker-end: url(#headV); }
+  #a { stroke: #c0392b; stroke-width: 2; marker-end: url(#headA); }
+  #vLabel { fill: #0a66c2; font-size: 18px; } #aLabel { fill: #c0392b; font-size: 18px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Bouncing ball, e = 0.8</div>
+  <svg width="600" height="600">
+    <marker id="headV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0a66c2" /></marker>
+    <marker id="headA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b" /></marker>
+    <path d="M40 522 H560" stroke="#34495e" stroke-width="4" />
+    <path id="trail" /><circle id="ball" cx="420" r="20" fill="#34495e" />
+    <path id="v" /><text id="vLabel">v</text><path id="a" /><text id="aLabel">a = g</text>
+    <text id="readout" x="390" y="80"></text>
+    <text x="40" y="585">gray: path of the last 3.5 s</text>
+  </svg>
+</div>
+<script>
+const g = 9.81, e = 0.8, h0 = 4.0, scale = 95, floorY = 500, ballX = 420;
+const bounces = [{ start: 0, v0: 0, y0: h0 }];
+let t = Math.sqrt(2 * h0 / g), v = Math.sqrt(2 * g * h0);
+while (v > 0.5) {
+  v *= e;
+  bounces.push({ start: t, v0: v, y0: 0 });
+  t += 2 * v / g;
+}
+window.LOOP_SECONDS = t;
+function ballState(time) {
+  const b = bounces.filter(s => s.start <= time).pop(), dt = time - b.start;
+  return { h: Math.max(0, b.y0 + b.v0 * dt - 0.5 * g * dt * dt), v: b.v0 - g * dt };
+}
+const el = id => document.getElementById(id);
+const set = (id, attrs) => Object.entries(attrs).forEach(([k, a]) =>
+  el(id).setAttribute(k, a));
+function arrow(id, x, y, dy, labelDx) {
+  const show = Math.abs(dy) > 4 ? 1 : 0;
+  set(id, { d: `M${x} ${y - 20} v${dy}`, opacity: show });
+  set(id + "Label", { x: x + labelDx, y: y - 20 + dy / 2 + 6, opacity: show });
+}
+
+window.renderAt = time => {
+  const L = window.LOOP_SECONDS, s = ballState(time), y = floorY - s.h * scale;
+  let d = "", last = y;
+  for (let j = 0; j <= 140; j++) {
+    const py = floorY - ballState(((time - j * 0.025) % L + L) % L).h * scale;
+    d += (Math.abs(py - last) > 40 ? "M" : j ? "L" : "M") + `${ballX - j * 2.5} ${py} `;
+    last = py;
+  }
+  set("trail", { d });
+  set("ball", { cy: y });
+  arrow("v", ballX - 34, y, -8 * s.v, -16);
+  arrow("a", ballX + 34, y, 4 * g, 8);
+  el("readout").textContent = `h = ${s.h.toFixed(2)} m,  v = ${s.v.toFixed(2)} m/s`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

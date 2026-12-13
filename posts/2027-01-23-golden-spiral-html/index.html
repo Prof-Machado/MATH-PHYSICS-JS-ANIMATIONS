@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Golden spiral</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  svg { position: absolute; font-size: 15px; fill: #5d6d7e; }
+  rect { fill: #fdf3d8; stroke: #c9d1d9; vector-effect: non-scaling-stroke; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="600" height="600">
+    <defs><rect id="cell" x="-1.1708" y="-0.7236" width="1" height="1"></rect></defs>
+    <g transform="translate(357 236)">
+      <g id="squares"></g>
+      <g id="drawing">
+        <polyline id="trail" fill="none" stroke="#8e9aa6" stroke-width="2"></polyline>
+        <line id="radius" stroke="#34495e" stroke-width="1.5"></line><text id="r">r</text>
+        <circle id="dot" r="5" fill="#0a66c2"></circle><g id="marks"></g></g>
+    </g>
+    <text x="40" y="50" font-size="22" fill="#1d2330">Golden spiral and golden squares</text>
+    <text x="40" y="80" id="readout"></text>
+    <text x="40" y="585">Each quarter turn multiplies r by φ = 1.618</text>
+  </svg>
+</div>
+<script>
+const phi = (1 + Math.sqrt(5)) / 2, unit = 160, a0 = Math.hypot(1.1708, 0.2764) * unit;
+const angle0 = Math.atan2(0.2764, -1.1708), first = 4, last = -1, r0 = a0 * phi ** -first;
+const svg = (tag, parent) => parent.appendChild(document.createElementNS(
+  "http://www.w3.org/2000/svg", tag));
+const el = id => document.getElementById(id);
+for (let k = last; k <= 12; k++) {
+  const cell = svg("use", el("squares"));
+  cell.setAttribute("href", "#cell");
+  cell.setAttribute("transform", `rotate(${90 * k}) scale(${unit * phi ** -k})`);
+}
+window.LOOP_SECONDS = 6;
+
+function spiralPoint(s) {
+  const r = a0 * phi ** -s, angle = angle0 + Math.PI / 2 * s;
+  return [r * Math.cos(angle), r * Math.sin(angle), r];
+}
+
+window.renderAt = time => {
+  const u = time / window.LOOP_SECONDS, go = Math.min(1, Math.max(0, (u - 0.05) / 0.75));
+  const s = first - (first - last) * go, [x, y, r] = spiralPoint(s), points = [];
+  for (let q = first; q >= s; q -= 0.02) points.push(spiralPoint(q).slice(0, 2));
+  points.push([x, y]);
+  el("trail").setAttribute("points", points.join(" "));
+  el("radius").setAttribute("x2", x); el("radius").setAttribute("y2", y);
+  el("r").setAttribute("x", x / 2 + 6); el("r").setAttribute("y", y / 2 - 6);
+  el("dot").setAttribute("cx", x); el("dot").setAttribute("cy", y);
+  el("marks").innerHTML = "";
+  for (let k = first - 1; k >= Math.ceil(s - 1e-9); k--) {
+    const [mx, my] = spiralPoint(k), label = svg("text", el("marks"));
+    label.setAttribute("x", mx * 1.08 - 10); label.setAttribute("y", my * 1.08 + 5);
+    label.textContent = "×φ";
+  }
+  el("drawing").style.opacity = el("readout").style.opacity =
+    Math.min(1, u / 0.05, (1 - u) / 0.15);
+  el("readout").textContent =
+    `n = ${(first - s).toFixed(1)} quarter turns, r = φⁿ r₀ = ${(r / r0).toFixed(1)} r₀`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

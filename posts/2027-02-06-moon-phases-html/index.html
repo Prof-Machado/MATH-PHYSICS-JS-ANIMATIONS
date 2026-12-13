@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phases of the Moon</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  svg { position: absolute; font-size: 16px; fill: #5d6d7e; } text:first-child { fill: #1d2330; }
+  path, line, circle { fill: none; stroke-width: 1.5; }
+  .ray { stroke: #e0a800; } .ray + text { fill: #b7950b; } .ref { stroke: #b8c2cc; }
+  .dark { fill: #34495e; stroke: none; } .lit { fill: #f5d76e; stroke: none; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg width="600" height="600">
+    <text x="40" y="45" font-size="22">Phases of the Moon (seen from above)</text>
+    <path class="ray" d="M590 120H490l8-5m-8 5l8 5M590 250H490l8-5m-8 5l8 5M590 380H490l8-5m-8
+                         5l8 5"></path><text x="490" y="100">sunlight</text>
+    <circle class="ref" cx="260" cy="250" r="130" stroke-dasharray="4 5"></circle>
+    <line class="ref" id="sight" x1="260" y1="250"></line><path class="ref" id="arc"></path>
+    <circle cx="260" cy="250" r="22" style="fill: #0a66c2"></circle>
+    <text x="238" y="308">Earth</text><text id="thetaText">θ</text>
+    <g id="moon"><circle class="dark" r="14"/>
+      <path class="lit" d="M0-14A14 14 0 0 1 0 14"/></g>
+    <path id="vArrow" stroke="#0a66c2"></path><text id="vText" fill="#0a66c2">v</text>
+    <text x="40" y="480">View from Earth</text>
+    <circle class="dark" cx="300" cy="490" r="60"></circle>
+    <path class="lit" id="phase" transform="translate(300 490)"></path>
+    <text id="name" x="390" y="470" fill="#1d2330"></text>
+    <text id="info" x="390" y="495"></text><text id="day" x="390" y="520"></text>
+    <text x="40" y="585">Half the Moon is always lit; we see a lit part of (1 − cos θ)/2</text>
+  </svg>
+</div>
+<script>
+const R = 60, cx = 260, cy = 250, orbit = 130;
+const names = ["New Moon", "Waxing Crescent", "First Quarter", "Waxing Gibbous",
+               "Full Moon", "Waning Gibbous", "Last Quarter", "Waning Crescent"];
+const el = id => document.getElementById(id), set = (id, k, v) => el(id).setAttribute(k, v);
+window.LOOP_SECONDS = 8;
+
+function litPath(angle) {
+  const c = Math.cos(angle), waxing = Math.sin(angle) >= 0;
+  return `M 0 ${-R} A ${R} ${R} 0 0 ${waxing ? 1 : 0} 0 ${R} ` +
+         `A ${R * Math.abs(c)} ${R} 0 0 ${(c > 0) === waxing ? 0 : 1} 0 ${-R}`;
+}
+
+window.renderAt = time => {
+  time %= window.LOOP_SECONDS;
+  const angle = 2 * Math.PI * time / window.LOOP_SECONDS;
+  const c = Math.cos(angle), s = Math.sin(angle);
+  const x = cx + orbit * c, y = cy - orbit * s, tx = x - 40 * s, ty = y - 40 * c;
+  set("moon", "transform", `translate(${x} ${y})`);
+  set("sight", "x2", x); set("sight", "y2", y);
+  set("arc", "d", `M${cx} ${cy}H${cx + 70}M${cx + 40} ${cy}` +
+    `A40 40 0 ${angle > Math.PI ? 1 : 0} 0 ${cx + 40 * c} ${cy - 40 * s}`);
+  set("thetaText", "x", cx + 52 * Math.cos(angle / 2) - 4);
+  set("thetaText", "y", cy - 52 * Math.sin(angle / 2) + 5);
+  set("vArrow", "d", `M${x - 16 * s} ${y - 16 * c}L${tx} ${ty}` +
+    `l${7 * s - 4 * c} ${7 * c + 4 * s}m${4 * c - 7 * s} ${-4 * s - 7 * c}` +
+    `l${7 * s + 4 * c} ${7 * c - 4 * s}`);
+  set("vText", "x", tx - 10 * s - 4); set("vText", "y", ty - 10 * c + 5);
+  set("phase", "d", litPath(angle));
+  el("name").textContent = names[Math.round(angle / (Math.PI / 4)) % 8];
+  el("info").textContent =
+    `θ = ${Math.round(angle * 180 / Math.PI)}°, lit ${Math.round(50 * (1 - c))}%`;
+  el("day").textContent = `day ${(29.53 * time / window.LOOP_SECONDS).toFixed(1)} of 29.5`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

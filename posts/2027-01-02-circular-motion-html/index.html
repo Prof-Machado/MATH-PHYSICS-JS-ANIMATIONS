@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Uniform circular motion</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 16px; fill: #5d6d7e; }
+  #v { stroke: #0a66c2; stroke-width: 2; marker-end: url(#headV); } #vLabel { fill: #0a66c2; }
+  #a { stroke: #c0392b; stroke-width: 2; marker-end: url(#headA); } #aLabel { fill: #c0392b; }
+  .big { font-size: 19px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Uniform circular motion, r = 2 m, T = 4 s</div>
+  <svg width="600" height="600">
+    <marker id="headV" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0a66c2" /></marker>
+    <marker id="headA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c0392b" /></marker>
+    <circle cx="300" cy="320" r="180" fill="none" stroke="#e1e5ea" stroke-width="1.5" />
+    <path id="trail" fill="none" stroke="#aab2bd" stroke-width="2" />
+    <line id="radius" x1="300" y1="320" stroke="#95a5a6" stroke-dasharray="4 4" />
+    <circle cx="300" cy="320" r="3" fill="#5d6d7e" /><text id="rLabel" class="big">r</text>
+    <path id="a" /><path id="v" /><circle id="ball" r="10" fill="#34495e" />
+    <text id="vLabel" class="big">v</text><text id="aLabel" class="big">a<tspan
+      font-size="13" dy="4">c</tspan></text>
+    <text id="readout" x="40" y="580"></text>
+  </svg>
+</div>
+<script>
+const r = 2, T = 4, scale = 90, cx = 300, cy = 320;
+window.LOOP_SECONDS = T;
+function circularState(time) {
+  const w = 2 * Math.PI / T, c = Math.cos(w * time), s = Math.sin(w * time);
+  return { x: r * c, y: r * s, vx: -r * w * s, vy: r * w * c,
+    ax: -w * w * r * c, ay: -w * w * r * s };
+}
+const el = id => document.getElementById(id);
+const set = (id, attrs) => Object.entries(attrs).forEach(([k, a]) =>
+  el(id).setAttribute(k, a));
+function arrow(id, x, y, dx, dy) {
+  const n = Math.hypot(dx, dy);
+  set(id, { d: `M${x} ${y} l${dx} ${dy}` });
+  set(id + "Label", { x: x + dx + 16 * dx / n - 5, y: y + dy + 16 * dy / n + 6 });
+}
+
+window.renderAt = time => {
+  const S = circularState(time), px = cx + scale * S.x, py = cy - scale * S.y;
+  const phi = Math.atan2(S.y, S.x), R = scale * r;
+  const tx = cx + R * Math.sin(phi), ty = cy + R * Math.cos(phi);
+  set("trail", { d: `M${tx} ${ty} A${R} ${R} 0 0 0 ${px} ${py}` });
+  set("radius", { x2: px, y2: py });
+  set("rLabel", { x: cx + 0.15 * (px - cx) - 14 * Math.sin(phi) - 4,
+    y: cy + 0.15 * (py - cy) - 14 * Math.cos(phi) + 6 });
+  set("ball", { cx: px, cy: py });
+  arrow("v", px, py, 25 * S.vx, -25 * S.vy);
+  arrow("a", px, py, 18 * S.ax, -18 * S.ay);
+  const v = Math.hypot(S.vx, S.vy), a = Math.hypot(S.ax, S.ay);
+  el("readout").textContent = `v = ${v.toFixed(2)} m/s,  a = ${a.toFixed(2)} m/s²,  `
+    + `v²/r = ${(v * v / r).toFixed(2)} m/s²`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

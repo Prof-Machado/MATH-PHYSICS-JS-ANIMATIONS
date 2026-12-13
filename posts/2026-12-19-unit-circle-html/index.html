@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Unit circle</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 16px; fill: #5d6d7e; }
+  path, line { fill: none; stroke-width: 1.5; }
+  .dash { stroke: #95a5a6; stroke-width: 1; stroke-dasharray: 4 4; }
+  #cos { stroke: #16a085; stroke-width: 3; } #cosLabel { fill: #16a085; text-anchor: middle; }
+  #sin { stroke: #8e44ad; stroke-width: 3; } #sinLabel { fill: #8e44ad; }
+  #v { stroke: #0a66c2; stroke-width: 2; marker-end: url(#head); } #vLabel { fill: #0a66c2; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Unit circle: cos θ and sin θ</div>
+  <svg width="600" height="600">
+    <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0a66c2" stroke="none" /></marker>
+    <path d="M90 320 H510 M300 110 V530" stroke="#c3c9d1" stroke-width="1" />
+    <circle cx="300" cy="320" r="180" fill="none" stroke="#e1e5ea" stroke-width="1.5" />
+    <path id="trail" stroke="#aab2bd" stroke-width="2" /><path id="angle" stroke="#1d2330" />
+    <text id="thetaLabel" fill="#1d2330">θ</text><line id="radius" stroke="#5d6d7e" />
+    <path id="drop" class="dash" />
+    <line id="cos" /><line id="sin" />
+    <text id="cosLabel">cos θ</text><text id="sinLabel">sin θ</text>
+    <path id="v" /><text id="vLabel">v</text><circle id="point" r="7" fill="#1d2330" />
+    <text id="readout" x="40" y="575"></text>
+  </svg>
+</div>
+<script>
+const cx = 300, cy = 320, R = 180;
+window.LOOP_SECONDS = 8;
+function unitCirclePoint(theta) {
+  return { x: Math.cos(theta), y: Math.sin(theta) };
+}
+const el = id => document.getElementById(id);
+const set = (id, attrs) => Object.entries(attrs).forEach(([k, a]) =>
+  el(id).setAttribute(k, a));
+const at = (r, a) => [cx + r * Math.cos(a), cy - r * Math.sin(a)];
+const arc = (r, a0, a1) =>
+  `M${at(r, a0)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 0 ${at(r, a1)}`;
+const fmt = z => (Math.round(100 * z) / 100 + 0).toFixed(2);
+
+window.renderAt = time => {
+  const theta = 2 * Math.PI * time / window.LOOP_SECONDS;
+  const p = unitCirclePoint(theta), [px, py] = at(R, theta);
+  set("trail", { d: arc(R, theta - Math.PI / 2, theta) });
+  set("angle", { d: arc(28, 0, theta) });
+  const [tx, ty] = at(46, theta / 2);
+  set("thetaLabel", { x: tx - 5, y: ty + 6, opacity: +(theta > 0.4) });
+  set("radius", { x1: cx, y1: cy, x2: px, y2: py });
+  set("drop", { d: `M${cx} ${py} H${px} V${cy}` });
+  set("cos", { x1: cx, y1: cy, x2: px, y2: cy });
+  set("sin", { x1: cx, y1: cy, x2: cx, y2: py });
+  const showCos = +(Math.abs(p.x) > 0.3), showSin = +(Math.abs(p.y) > 0.3);
+  set("cosLabel", { x: (cx + px) / 2, y: cy + (p.y > 0 ? 24 : -10), opacity: showCos });
+  set("sinLabel", { x: p.x > 0 ? cx - 50 : cx + 8, y: (cy + py) / 2 + 5, opacity: showSin });
+  set("v", { d: `M${px} ${py} l${-70 * p.y} ${-70 * p.x}` });
+  set("vLabel", { x: px - 86 * p.y - 4, y: py - 86 * p.x + 6 });
+  set("point", { cx: px, cy: py });
+  el("readout").textContent = `θ = ${Math.round(theta * 180 / Math.PI)}°,  `
+    + `cos θ = ${fmt(p.x)},  sin θ = ${fmt(p.y)}`;
+};
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>

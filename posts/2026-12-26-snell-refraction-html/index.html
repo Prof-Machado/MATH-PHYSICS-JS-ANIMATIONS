@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snell's law</title>
+<style>
+  body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
+  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
+  svg { position: absolute; left: 0; top: 0; font-size: 16px; fill: #5d6d7e; }
+  .ray { fill: none; stroke: #e67e22; stroke-width: 2; marker-mid: url(#head); }
+  .arc { fill: none; stroke: #1d2330; stroke-width: 1.5; }
+  .angle { fill: #1d2330; font-size: 17px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="label">Snell's law: n1 sin θ1 = n2 sin θ2</div>
+  <svg width="600" height="600">
+    <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"
+      orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e67e22" /></marker>
+    <rect x="0" y="340" width="600" height="260" fill="#e3edf7" />
+    <text x="40" y="325">Air, n1 = 1.00</text><text x="40" y="365">Glass, n2 = 1.50</text>
+    <path d="M300 100 V555" stroke="#7f8c8d" stroke-dasharray="6 5" />
+    <text x="308" y="112">normal</text>
+    <path id="incident" class="ray" /><path id="refracted" class="ray" />
+    <path id="arc1" class="arc" /><path id="arc2" class="arc" />
+    <text id="label1" class="angle" x="308" y="272"></text>
+    <text id="label2" class="angle" x="292" y="428" text-anchor="end"></text>
+    <text id="readout" x="40" y="580"></text>
+  </svg>
+</div>
+<script>
+const n1 = 1.0, n2 = 1.5, L = 220, deg = Math.PI / 180;
+window.LOOP_SECONDS = 8;
+
+function refractionAngle(theta1, n1, n2) {
+  return Math.asin(n1 * Math.sin(theta1) / n2);
+}
+
+const el = id => document.getElementById(id);
+const set = (id, attrs) => Object.entries(attrs).forEach(([k, a]) =>
+  el(id).setAttribute(k, a));
+const pt = (r, a, s) => `${300 + r * Math.sin(a) * s} ${340 + r * Math.cos(a) * s}`;
+
+window.renderAt = time => {
+  const theta1 = 70 * deg * (1 - Math.cos(2 * Math.PI * time / window.LOOP_SECONDS)) / 2;
+  const theta2 = refractionAngle(theta1, n1, n2);
+  set("incident", { d: `M${pt(L, theta1, -1)} L${pt(L / 2, theta1, -1)} L300 340` });
+  set("refracted", { d: `M300 340 L${pt(L / 2, theta2, 1)} L${pt(L, theta2, 1)}` });
+  set("arc1", { d: `M300 280 A60 60 0 0 0 ${pt(60, theta1, -1)}` });
+  set("arc2", { d: `M300 410 A70 70 0 0 0 ${pt(70, theta2, 1)}` });
+  el("label1").textContent = `θ1 = ${(theta1 / deg).toFixed(1)}°`;
+  el("label2").textContent = `θ2 = ${(theta2 / deg).toFixed(1)}°`;
+  el("readout").textContent = `n1 sin θ1 = ${(n1 * Math.sin(theta1)).toFixed(3)},  `
+    + `n2 sin θ2 = ${(n2 * Math.sin(theta2)).toFixed(3)}`;
+};
+
+const start = performance.now();
+(function loop(now) {
+  if (!window.__capturing) {
+    window.renderAt(((now - start) / 1000) % window.LOOP_SECONDS);
+    requestAnimationFrame(loop);
+  }
+})(start);
+</script>
+</body>
+</html>
