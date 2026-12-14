@@ -4,7 +4,7 @@
 
 Golden spiral animation in HTML, CSS and JavaScript. The function 'spiralPoint(s)' traces a spiral whose radius grows by φ every quarter turn.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-01-23-golden-spiral-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-01-23-golden-spiral-html/)**
 
 ![animacao](animacao.gif)
 

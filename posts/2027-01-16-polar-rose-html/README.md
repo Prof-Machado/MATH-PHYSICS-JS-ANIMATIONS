@@ -4,7 +4,7 @@
 
 Polar rose animation in HTML, CSS and JavaScript. The function 'roseCurve(k, thetaMax, steps)' traces r = cos(kθ): k petals for odd k, 2k for even k.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-01-16-polar-rose-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-01-16-polar-rose-html/)**
 
 ![animacao](animacao.gif)
 

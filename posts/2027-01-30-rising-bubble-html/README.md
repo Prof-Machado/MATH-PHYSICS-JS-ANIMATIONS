@@ -4,7 +4,7 @@
 
 Rising bubble animation in HTML, CSS and JavaScript. The function 'velocityAt(t)' lets drag grow with speed until it balances buoyancy at terminal velocity.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-01-30-rising-bubble-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-01-30-rising-bubble-html/)**
 
 ![animacao](animacao.gif)
 

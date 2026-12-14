@@ -4,7 +4,7 @@
 
 Gear train animation in HTML, CSS and JavaScript. The function 'drivenAngle(theta1, teeth1, teeth2)' turns the driven gear by the inverse ratio of the teeth.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-01-09-gear-train-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-01-09-gear-train-html/)**
 
 ![animacao](animacao.gif)
 

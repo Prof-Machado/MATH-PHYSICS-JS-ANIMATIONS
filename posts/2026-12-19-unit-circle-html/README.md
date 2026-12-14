@@ -4,7 +4,7 @@
 
 Unit circle animation in HTML, CSS and JavaScript. The function 'unitCirclePoint(theta)' turns an angle into the point (cos θ, sin θ) on the circle.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2026-12-19-unit-circle-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2026-12-19-unit-circle-html/)**
 
 ![animacao](animacao.gif)
 

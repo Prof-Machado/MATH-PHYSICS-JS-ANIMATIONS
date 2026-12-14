@@ -4,7 +4,7 @@
 
 Pythagorean theorem animation in HTML, CSS and JavaScript. The function 'slideAt(time)' slides four equal right triangles, turning the empty c² into a² + b².
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-02-13-pythagoras-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-02-13-pythagoras-html/)**
 
 ![animacao](animacao.gif)
 

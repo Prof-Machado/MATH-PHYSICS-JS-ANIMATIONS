@@ -4,7 +4,7 @@
 
 Uniform circular motion animation in HTML, CSS and JavaScript. The function 'circularState(time)' returns the position, velocity and centripetal acceleration.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2027-01-02-circular-motion-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-01-02-circular-motion-html/)**
 
 ![animacao](animacao.gif)
 

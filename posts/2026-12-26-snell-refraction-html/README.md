@@ -4,7 +4,7 @@
 
 Light refraction animation in HTML, CSS and JavaScript. The function 'refractionAngle(theta1, n1, n2)' applies Snell's law from air into glass.
 
-**[Run it live in the browser](https://prof-machado.github.io/math-physics-js-animations/posts/2026-12-26-snell-refraction-html/)**
+**[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2026-12-26-snell-refraction-html/)**
 
 ![animacao](animacao.gif)
 
