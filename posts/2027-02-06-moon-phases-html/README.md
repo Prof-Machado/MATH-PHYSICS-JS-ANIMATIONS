@@ -1,8 +1,8 @@
 # Phases of the Moon
 
-*[LinkedIn](https://www.linkedin.com/in/profmachado/) post · 2027-02-06 · HTML/CSS/JS*
+*2027-02-06 · HTML/CSS/JS*
 
-Moon phases animation in HTML, CSS and JavaScript. The function 'litPath(angle)' draws the sunlit part of the Moon seen from Earth at each point of its orbit.
+Moon phases animation in HTML, CSS and JavaScript. The function `litPath(angle)` draws the sunlit part of the Moon seen from Earth at each point of its orbit.
 
 **[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-02-06-moon-phases-html/)**
 

@@ -1,8 +1,8 @@
 # Torricelli's law: draining tank
 
-*[LinkedIn](https://www.linkedin.com/in/profmachado/) post · 2027-02-27 · HTML/CSS/JS*
+*2027-02-27 · HTML/CSS/JS*
 
-Torricelli's law animation in HTML, CSS and JavaScript. The function 'levelAt(time)' drains the tank with a jet speed of v = √(2gh) and refills it.
+Torricelli's law animation in HTML, CSS and JavaScript. The function `levelAt(time)` drains the tank with a jet speed of v = √(2gh) and refills it.
 
 **[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-02-27-torricelli-html/)**
 

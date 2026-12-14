@@ -1,8 +1,8 @@
 # Pythagorean theorem visual proof
 
-*[LinkedIn](https://www.linkedin.com/in/profmachado/) post · 2027-02-13 · HTML/CSS/JS*
+*2027-02-13 · HTML/CSS/JS*
 
-Pythagorean theorem animation in HTML, CSS and JavaScript. The function 'slideAt(time)' slides four equal right triangles, turning the empty c² into a² + b².
+Pythagorean theorem animation in HTML, CSS and JavaScript. The function `slideAt(time)` slides four equal right triangles, turning the empty c² into a² + b².
 
 **[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2027-02-13-pythagoras-html/)**
 

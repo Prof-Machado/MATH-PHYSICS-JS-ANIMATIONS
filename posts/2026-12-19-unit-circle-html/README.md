@@ -1,8 +1,8 @@
 # Sine and cosine from the unit circle
 
-*[LinkedIn](https://www.linkedin.com/in/profmachado/) post · 2026-12-19 · HTML/CSS/JS*
+*2026-12-19 · HTML/CSS/JS*
 
-Unit circle animation in HTML, CSS and JavaScript. The function 'unitCirclePoint(theta)' turns an angle into the point (cos θ, sin θ) on the circle.
+Unit circle animation in HTML, CSS and JavaScript. The function `unitCirclePoint(theta)` turns an angle into the point (cos θ, sin θ) on the circle.
 
 **[Run it live in the browser](https://prof-machado.github.io/MATH-PHYSICS-JS-ANIMATIONS/posts/2026-12-19-unit-circle-html/)**
 

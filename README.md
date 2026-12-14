@@ -1,20 +1,17 @@
 # **MATH PHYSICS JS ANIMATIONS**
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?size=30&duration=3000&color=0A66C2&center=true&vCenter=true&width=900&lines=Math+%2B+Physics+JS+Animations;HTML+%7C+CSS+%7C+JavaScript;One+page+per+post"/>
+  <img src="https://readme-typing-svg.herokuapp.com?size=30&duration=3000&color=0A66C2&center=true&vCenter=true&width=900&lines=Math+%2B+Physics+JS+Animations;HTML+%7C+CSS+%7C+JavaScript;Runs+in+the+browser"/>
 </p>
 <p align="center">
 <img src="https://img.shields.io/badge/HTML-Canvas-E34F26?style=for-the-badge&logo=html5&logoColor=white" />
 <img src="https://img.shields.io/badge/CSS-Animation-1572B6?style=for-the-badge&logo=css3&logoColor=white" />
-<img src="https://img.shields.io/badge/JavaScript-Minimal-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
+<img src="https://img.shields.io/badge/JavaScript-Vanilla-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" />
 <img src="https://img.shields.io/badge/Live-GitHub%20Pages-222222?style=for-the-badge&logo=github" />
-<img src="https://img.shields.io/badge/Posts-Saturday-0A66C2?style=for-the-badge&logo=linkedin" />
 </p>
 
 
-Physics and math animations in plain HTML, CSS and minimal JavaScript. One self-contained page per LinkedIn post.
-
-New posts on Saturdays. Each folder has the runnable code, the images it produces and a README with how to run it.
+Math and physics animations built with HTML, CSS and JavaScript. Each folder is a standalone page that runs in the browser, with a live link.
 
 Author: Manuela Yasmin Menezes Machado · [LinkedIn](https://www.linkedin.com/in/profmachado/)
 
@@ -41,10 +38,6 @@ Author: Manuela Yasmin Menezes Machado · [LinkedIn](https://www.linkedin.com/in
 
 A web browser. No build step and no dependencies.
 
-## Adding a post
-
-Create `posts/YYYY-MM-DD-topic-tool/` with the code, images and a `README.md` whose first line is `# Title`, then run `python tools/build_index.py`.
-
 ## License
 
 MIT. See [LICENSE](LICENSE).
@@ -53,13 +46,14 @@ MIT. See [LICENSE](LICENSE).
 
 ## Repositories
 
-| Topic | Repository | What it is |
+| Area | Repository | Description |
 |---|---|---|
-| Site | [LINKSTREE](https://github.com/Prof-Machado/linkstree) | LinkTree + Portfolio · OEFCI, ISS, KUBRIK |
-| LinkedIn posts | [MATH-PHYSICS-CODE-PLOTS](https://github.com/Prof-Machado/MATH-PHYSICS-CODE-PLOTS) | Short code + plot · Tue/Thu |
-| LinkedIn posts | **MATH-PHYSICS-JS-ANIMATIONS** (this one) | HTML/CSS/JS animations · Sat |
-| LinkedIn posts | [PHYSICS-CHEMENG-SIMULATIONS-TABLES](https://github.com/Prof-Machado/PHYSICS-CHEMENG-SIMULATIONS-TABLES) | Simulations + table · Sun |
-| Computational physics and math | [OCTAVE_CODES-PHYSICS](https://github.com/Prof-Machado/OCTAVE_CODES-PHYSICS) | Numerical methods in Octave · UFPA |
-| Computational physics and math | [MATHEMATICA_CODES_FUNCTIONS](https://github.com/Prof-Machado/MATHEMATICA_CODES_FUNCTIONS) | Functions in Wolfram Mathematica |
-| HackaTruck MakerSpace | [Desafios-HackaTruck-MakerSpace](https://github.com/Prof-Machado/Desafios-HackaTruck-MakerSpace) | Swift lessons and challenges |
-| HackaTruck MakerSpace | [Hacka.Nutri](https://github.com/Prof-Machado/Hacka.Nutri) | Health app · Swift, AI, IoT |
+| Site and portfolio | [LINKSTREE](https://github.com/Prof-Machado/linkstree) | Personal site with the OEFCI, ISS and KUBRIK projects |
+| Basic physics | [MOYSES-FISICA-1](https://github.com/Prof-Machado/MOYSES-FISICA-1) | Solutions to Curso de Física Básica 1 (Mechanics) |
+| Math and physics | [MATH-PHYSICS-CODE-PLOTS](https://github.com/Prof-Machado/MATH-PHYSICS-CODE-PLOTS) | Problems solved with code and plots |
+| Math and physics | **MATH-PHYSICS-JS-ANIMATIONS** (this one) | Animations in HTML, CSS and JavaScript |
+| Physics and chemical engineering | [PHYSICS-CHEMENG-SIMULATIONS-TABLES](https://github.com/Prof-Machado/PHYSICS-CHEMENG-SIMULATIONS-TABLES) | Simulations with animation and results table |
+| Computational physics | [OCTAVE_CODES-PHYSICS](https://github.com/Prof-Machado/OCTAVE_CODES-PHYSICS) | Numerical methods in Octave |
+| Computational physics | [MATHEMATICA_CODES_FUNCTIONS](https://github.com/Prof-Machado/MATHEMATICA_CODES_FUNCTIONS) | Functions in Wolfram Mathematica |
+| HackaTruck MakerSpace | [Desafios-HackaTruck-MakerSpace](https://github.com/Prof-Machado/Desafios-HackaTruck-MakerSpace) | Lessons and challenges in Swift |
+| HackaTruck MakerSpace | [Hacka.Nutri](https://github.com/Prof-Machado/Hacka.Nutri) | Health app in Swift |
