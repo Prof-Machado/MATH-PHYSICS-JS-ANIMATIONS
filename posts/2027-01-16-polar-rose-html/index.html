@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Polar rose</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
   svg { position: absolute; left: 0; top: 0; font-size: 17px; fill: #1d2330; }
   polyline { fill: none; stroke: #8a96a3; stroke-width: 2; }
@@ -18,7 +23,7 @@
 <body>
 <div id="stage">
   <div class="label">Polar rose curves r = cos(kθ)</div>
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A point tracing polar rose curves r = cos(kθ) for different values of k.">
     <marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
       orient="auto"><path d="M0 0 L10 5 L0 10 z" /></marker>
     <text x="40" y="588" font-size="14" fill="#5d6d7e">r &lt; 0 puts the point on the

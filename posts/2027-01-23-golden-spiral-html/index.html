@@ -2,17 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Golden spiral</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   svg { position: absolute; font-size: 15px; fill: #5d6d7e; }
   rect { fill: #fdf3d8; stroke: #c9d1d9; vector-effect: non-scaling-stroke; }
 </style>
 </head>
 <body>
 <div id="stage">
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A spiral drawn through a sequence of squares with Fibonacci-ratio side lengths, approximating the golden spiral.">
     <defs><rect id="cell" x="-1.1708" y="-0.7236" width="1" height="1"></rect></defs>
     <g transform="translate(357 236)">
       <g id="squares"></g>

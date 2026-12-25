@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pythagorean theorem</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   svg { position: absolute; font-size: 18px; fill: #5d6d7e; text-anchor: middle; }
   polygon { fill: #8fb8e3; stroke: #ffffff; stroke-width: 0.04; }
   .hole { fill: #fdf3d8; stroke: #b8c2cc; stroke-width: 0.03; }
@@ -15,7 +20,7 @@
 </head>
 <body>
 <div id="stage">
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Two equal squares, each dissected into the same four right triangles plus the squares on their legs or on their hypotenuse, showing a squared plus b squared equals c squared.">
     <text x="300" y="45" class="area">Pythagorean theorem: a = 3, b = 4, c = 5</text>
     <text x="300" y="75">Uncovered area = 7² − 4 × (3 × 4 / 2) = 25 in both layouts</text>
     <g transform="translate(107 110) scale(55)"><rect class="hole" width="7" height="7"></rect>

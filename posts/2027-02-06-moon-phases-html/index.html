@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Phases of the Moon</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   svg { position: absolute; font-size: 16px; fill: #5d6d7e; } text:first-child { fill: #1d2330; }
   path, line, circle { fill: none; stroke-width: 1.5; }
   .ray { stroke: #e0a800; } .ray + text { fill: #b7950b; } .ref { stroke: #b8c2cc; }
@@ -14,7 +19,7 @@
 </head>
 <body>
 <div id="stage">
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="The Moon orbiting Earth as seen from above, showing how its illuminated half produces the phases seen from Earth.">
     <text x="40" y="45" font-size="22">Phases of the Moon (seen from above)</text>
     <path class="ray" d="M590 120H490l8-5m-8 5l8 5M590 250H490l8-5m-8 5l8 5M590 380H490l8-5m-8
                          5l8 5"></path><text x="490" y="100">sunlight</text>

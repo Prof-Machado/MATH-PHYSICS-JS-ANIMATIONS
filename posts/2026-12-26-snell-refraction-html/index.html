@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snell's law</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   .label { position: absolute; left: 40px; top: 30px; font-size: 22px; color: #1d2330; }
   svg { position: absolute; left: 0; top: 0; font-size: 16px; fill: #5d6d7e; }
   .ray { fill: none; stroke: #e67e22; stroke-width: 2; marker-mid: url(#head); }
@@ -16,7 +21,7 @@
 <body>
 <div id="stage">
   <div class="label">Snell's law: n1 sin θ1 = n2 sin θ2</div>
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A light ray crossing the boundary between two media of different refractive index, bending according to Snell's law.">
     <marker id="head" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"
       orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#e67e22" /></marker>
     <rect x="0" y="340" width="600" height="260" fill="#e3edf7" />

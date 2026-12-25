@@ -2,10 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sonar echo</title>
 <style>
   body { margin: 0; background: #ffffff; font-family: Arial, sans-serif; }
-  #stage { position: relative; width: 600px; height: 600px; background: #f7f9fc; }
+  #stage { position: relative; width: 600px; height: 600px; max-width: 100vw; background: #f7f9fc; }
+  @media (max-width: 600px) {
+    #stage { height: 100vw; }
+    #stage svg { width: 100%; height: 100%; }
+  }
   svg { position: absolute; font-size: 16px; fill: #1d2330; }
   .wave { fill: none; stroke: #9fbcd6; stroke-width: 1.5; clip-path: url(#water); }
   .ray { stroke: #8e9aa6; stroke-width: 1.5; stroke-dasharray: 5 4; }
@@ -13,7 +18,7 @@
 </head>
 <body>
 <div id="stage">
-  <svg width="600" height="600">
+  <svg width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="A sound pulse traveling down to the seabed and echoing back, with depth computed from the round-trip travel time.">
     <clipPath id="water"><rect y="130" width="600" height="405"></rect></clipPath>
     <rect y="130" width="600" height="405" fill="#e3f0fa"></rect>
     <rect y="535" width="600" height="65" fill="#a0785a"></rect>
