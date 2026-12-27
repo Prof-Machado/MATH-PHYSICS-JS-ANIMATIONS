@@ -34,6 +34,15 @@ Author: Manuela Yasmin Menezes Machado · [LinkedIn](https://www.linkedin.com/in
 | 2026-12-12 | [Bouncing ball with restitution](posts/2026-12-12-bouncing-ball-html/) | HTML/CSS/JS | <a href="posts/2026-12-12-bouncing-ball-html/"><img src="posts/2026-12-12-bouncing-ball-html/animacao.gif" width="180" alt="Bouncing ball with restitution"></a> |
 <!-- INDEX:END -->
 
+## Índice por tema
+
+| Tema | Posts |
+|---|---|
+| Trigonometria e geometria | [unit-circle](posts/2026-12-19-unit-circle-html/), [polar-rose](posts/2027-01-16-polar-rose-html/), [golden-spiral](posts/2027-01-23-golden-spiral-html/), [pythagoras](posts/2027-02-13-pythagoras-html/) |
+| Mecânica | [bouncing-ball](posts/2026-12-12-bouncing-ball-html/), [circular-motion](posts/2027-01-02-circular-motion-html/), [rising-bubble](posts/2027-01-30-rising-bubble-html/), [torricelli](posts/2027-02-27-torricelli-html/) |
+| Ondas e óptica | [snell-refraction](posts/2026-12-26-snell-refraction-html/), [sonar-echo](posts/2027-02-20-sonar-echo-html/) |
+| Outros | [gear-train](posts/2027-01-09-gear-train-html/), [moon-phases](posts/2027-02-06-moon-phases-html/) |
+
 ## Requirements
 
 A web browser. No build step and no dependencies.
